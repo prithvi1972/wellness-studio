@@ -16,7 +16,14 @@ A Python-based screen time tracking system that logs screen usage data to a SQLi
 screen-time/
 ├── script/
 │   ├── screen_time_tracker.py    # Main tracking script
-│   └── visualize_screen_time.py  # Visualization script
+│   ├── web_server.py             # FastAPI web server
+│   ├── auto_sync.py              # Auto-sync script
+│   ├── git_manager.py            # Git operations
+│   ├── templates/
+│   │   └── dashboard.html        # Web dashboard template
+│   └── static/
+│       ├── css/dashboard.css     # Dashboard styles
+│       └── js/dashboard.js       # Dashboard JavaScript
 ├── data/
 │   └── screen_time.db            # SQLite database (created automatically)
 └── requirements.txt              # Python dependencies
@@ -55,17 +62,21 @@ Show statistics for the last 30 days:
 python script/screen_time_tracker.py --stats --days 30
 ```
 
-### Generate Visualizations
+### Web Dashboard
 
-Create charts for the last 30 days:
+Start the web server for interactive dashboard:
 ```bash
-python script/visualize_screen_time.py --days 30
+python script/web_server.py --host 0.0.0.0 --port 8000
 ```
 
-Create charts in a specific directory:
-```bash
-python script/visualize_screen_time.py --days 30 --output-dir my_charts/
-```
+Access the dashboard at: http://localhost:8000
+
+**Web Features:**
+- Interactive charts and visualizations
+- Real-time data updates
+- API endpoints for data access
+- Mobile-responsive design
+- Auto-refresh functionality
 
 ### Database Maintenance
 
