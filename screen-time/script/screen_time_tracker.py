@@ -50,6 +50,18 @@ class ScreenTimeTracker:
                 )
             ''')
             
+            # Create runtime_config table for storing configuration and sync data
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS runtime_config (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    config_key TEXT UNIQUE NOT NULL,
+                    config_value TEXT,
+                    description TEXT,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+            ''')
+            
             # Create index for better query performance
             cursor.execute('''
                 CREATE INDEX IF NOT EXISTS idx_timestamp 
@@ -59,6 +71,11 @@ class ScreenTimeTracker:
             cursor.execute('''
                 CREATE INDEX IF NOT EXISTS idx_activity_type 
                 ON screen_time_logs(activity_type)
+            ''')
+            
+            cursor.execute('''
+                CREATE INDEX IF NOT EXISTS idx_config_key 
+                ON runtime_config(config_key)
             ''')
             
             conn.commit()
@@ -137,6 +154,42 @@ class ScreenTimeTracker:
             
         print(f"Cleaned up {deleted_count} old log entries")
         return deleted_count
+    
+    def set_config(self, key, value, description=None):
+        """Set a runtime configuration value."""
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.cursor()
+            
+            cursor.execute('''
+                INSERT OR REPLACE INTO runtime_config 
+                (config_key, config_value, description, updated_at)
+                VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+            ''', (key, value, description))
+            
+            conn.commit()
+    
+    def get_config(self, key, default=None):
+        """Get a runtime configuration value."""
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.cursor()
+            
+            cursor.execute('''
+                SELECT config_value FROM runtime_config 
+                WHERE config_key = ?
+            ''', (key,))
+            
+            result = cursor.fetchone()
+            return result[0] if result else default
+    
+    def get_last_sync_time(self):
+        """Get the last git sync timestamp."""
+        return self.get_config('last_git_sync', '1970-01-01 00:00:00')
+    
+    def update_last_sync_time(self):
+        """Update the last git sync timestamp to now."""
+        now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        self.set_config('last_git_sync', now, 'Last time data was synced to git')
+        return now
 
 def main():
     """Main function to run the screen time tracker."""
@@ -149,6 +202,10 @@ def main():
                        help='Number of days to show stats for (default: 7)')
     parser.add_argument('--cleanup', type=int, metavar='DAYS', 
                        help='Clean up logs older than specified days')
+    parser.add_argument('--auto-sync', action='store_true', 
+                       help='Enable automatic data synchronization to git')
+    parser.add_argument('--sync-hours', type=int, default=6, 
+                       help='Hours threshold for auto-sync (default: 6)')
     
     args = parser.parse_args()
     
@@ -189,11 +246,28 @@ def main():
     print(f"Starting screen time tracker...")
     print(f"Logging every {args.log_interval} seconds")
     print(f"Database: {tracker.db_path}")
+    if args.auto_sync:
+        print(f"Auto-sync enabled (threshold: {args.sync_hours} hours)")
     print("Press Ctrl+C to stop")
     
     try:
         while True:
             tracker.log_screen_activity()
+            
+            # Check for auto-sync if enabled
+            if args.auto_sync:
+                try:
+                    from auto_sync import AutoSyncManager
+                    auto_sync = AutoSyncManager(hours_threshold=args.sync_hours)
+                    should_sync, reason = auto_sync.should_sync()
+                    if should_sync:
+                        print(f"Auto-sync triggered: {reason}")
+                        auto_sync.sync_data()
+                except ImportError:
+                    print("Warning: Auto-sync module not available")
+                except Exception as e:
+                    print(f"Warning: Auto-sync failed: {e}")
+            
             time.sleep(args.log_interval)
     except KeyboardInterrupt:
         print("\nScreen time tracker stopped.")
