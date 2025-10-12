@@ -74,10 +74,41 @@ Clean up logs older than 1 year:
 python script/screen_time_tracker.py --cleanup 365
 ```
 
+### Auto-Sync to Git
+
+The system includes automatic data synchronization to git with configurable thresholds:
+
+**Check sync status:**
+```bash
+python script/auto_sync.py --check
+```
+
+**Sync data if conditions are met:**
+```bash
+python script/auto_sync.py --sync
+```
+
+**Force sync (ignore time threshold):**
+```bash
+python script/auto_sync.py --force
+```
+
+**Enable auto-sync in tracker:**
+```bash
+python script/screen_time_tracker.py --auto-sync --sync-hours 6
+```
+
+**Custom sync threshold:**
+```bash
+python script/auto_sync.py --hours 12 --sync
+```
+
 ## Database Schema
 
-The SQLite database contains a single table `screen_time_logs` with the following structure:
+The SQLite database contains two main tables:
 
+### screen_time_logs
+Stores screen activity data:
 ```sql
 CREATE TABLE screen_time_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -86,6 +117,19 @@ CREATE TABLE screen_time_logs (
     session_end DATETIME,
     duration_seconds INTEGER,
     activity_type TEXT DEFAULT 'screen_active',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### runtime_config
+Stores runtime configuration and sync metadata:
+```sql
+CREATE TABLE runtime_config (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    config_key TEXT UNIQUE NOT NULL,
+    config_value TEXT,
+    description TEXT,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 ```
