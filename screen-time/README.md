@@ -1,0 +1,142 @@
+# Screen Time Tracker
+
+A Python-based screen time tracking system that logs screen usage data to a SQLite database and provides visualization capabilities.
+
+## Features
+
+- **Automatic Logging**: Continuously logs screen activity at configurable intervals
+- **SQLite Database**: Stores all data in a local SQLite database for easy querying
+- **Data Visualization**: Generate charts and graphs to analyze screen usage patterns
+- **Statistics Reports**: Detailed reports with usage statistics
+- **Scalable Design**: Database can be sharded monthly/yearly as it grows
+
+## Project Structure
+
+```
+screen-time/
+├── script/
+│   ├── screen_time_tracker.py    # Main tracking script
+│   └── visualize_screen_time.py  # Visualization script
+├── data/
+│   └── screen_time.db            # SQLite database (created automatically)
+└── requirements.txt              # Python dependencies
+```
+
+## Installation
+
+1. Install Python dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
+
+### Basic Tracking
+
+Start tracking screen time (logs every 5 minutes by default):
+```bash
+python script/screen_time_tracker.py
+```
+
+Log every 60 seconds:
+```bash
+python script/screen_time_tracker.py --log-interval 60
+```
+
+### View Statistics
+
+Show statistics for the last 7 days:
+```bash
+python script/screen_time_tracker.py --stats
+```
+
+Show statistics for the last 30 days:
+```bash
+python script/screen_time_tracker.py --stats --days 30
+```
+
+### Generate Visualizations
+
+Create charts for the last 30 days:
+```bash
+python script/visualize_screen_time.py --days 30
+```
+
+Create charts in a specific directory:
+```bash
+python script/visualize_screen_time.py --days 30 --output-dir my_charts/
+```
+
+### Database Maintenance
+
+Clean up logs older than 1 year:
+```bash
+python script/screen_time_tracker.py --cleanup 365
+```
+
+## Database Schema
+
+The SQLite database contains a single table `screen_time_logs` with the following structure:
+
+```sql
+CREATE TABLE screen_time_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp DATETIME NOT NULL,
+    session_start DATETIME,
+    session_end DATETIME,
+    duration_seconds INTEGER,
+    activity_type TEXT DEFAULT 'screen_active',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Generated Visualizations
+
+The visualization script creates:
+
+1. **Daily Screen Time Chart**: Shows screen time and log entries over time
+2. **Hourly Distribution Chart**: Shows when you're most active during the day
+3. **Weekly Summary Chart**: Average screen time by day of the week
+4. **Statistics Report**: Detailed text report with usage statistics
+
+## Automation
+
+To run the tracker automatically, you can:
+
+1. **Use cron (Linux/macOS)**:
+```bash
+# Add to crontab to run every 5 minutes
+*/5 * * * * cd /path/to/screen-time && python script/screen_time_tracker.py --log-interval 300
+```
+
+2. **Use Task Scheduler (Windows)**:
+   - Create a task that runs `python script/screen_time_tracker.py` every 5 minutes
+
+3. **Run as a service**:
+   - Use systemd, launchd, or Windows Service to run continuously
+
+## Future Enhancements
+
+- **Database Sharding**: Automatically create monthly/yearly database files
+- **Web Dashboard**: Create a web interface for viewing data
+- **Mobile App**: Companion app for mobile screen time tracking
+- **Advanced Analytics**: Machine learning insights and usage patterns
+- **Export Features**: Export data to CSV, JSON, or other formats
+
+## Troubleshooting
+
+### Database Not Found
+If you get a "Database not found" error, make sure to run the tracker script first to create the database.
+
+### Permission Issues
+Ensure the script has write permissions to the `data/` directory.
+
+### Missing Dependencies
+Install all required packages:
+```bash
+pip install -r requirements.txt
+```
+
+## License
+
+This project is open source and available under the MIT License.

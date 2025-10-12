@@ -1,0 +1,14 @@
+# Screen Time Tracker Dependencies
+# Core dependencies (included in Python standard library)
+# - sqlite3 (built-in)
+# - datetime (built-in)
+# - time (built-in)
+# - argparse (built-in)
+# - os (built-in)
+# - sys (built-in)
+# - pathlib (built-in)
+
+# Optional dependencies for enhanced functionality
+matplotlib>=3.5.0  # For data visualization
+pandas>=1.3.0      # For data analysis and manipulation
+numpy>=1.21.0      # For numerical operations (dependency of matplotlib/pandas)
