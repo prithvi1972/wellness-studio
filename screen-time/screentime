@@ -4,6 +4,13 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MANAGE_SCRIPT="$SCRIPT_DIR/script/manage_daemon.py"
+CONFIG_FILE="$SCRIPT_DIR/config.env"
+
+# Load environment variables from config file if it exists
+if [ -f "$CONFIG_FILE" ]; then
+    echo "📋 Loading configuration from $CONFIG_FILE"
+    export $(grep -v '^#' "$CONFIG_FILE" | xargs)
+fi
 
 # Check if Python is available
 if ! command -v python3 &> /dev/null; then
@@ -16,6 +23,12 @@ if [ ! -f "$MANAGE_SCRIPT" ]; then
     echo "❌ Management script not found: $MANAGE_SCRIPT"
     exit 1
 fi
+
+# Show current configuration
+echo "⚙️  Configuration:"
+echo "   SCREEN_TIME_INTERVAL=${SCREEN_TIME_INTERVAL:-300} seconds"
+echo "   AUTO_SYNC_INTERVAL_HOURS=${AUTO_SYNC_INTERVAL_HOURS:-6} hours"
+echo ""
 
 # Run the management script with all arguments
 python3 "$MANAGE_SCRIPT" "$@"

@@ -96,9 +96,12 @@ class ScreenTimeDaemon:
         self.running = False
 
 def main():
+    # Get default interval from environment variable (5 minutes = 300 seconds)
+    default_interval = int(os.environ.get('SCREEN_TIME_INTERVAL', '300'))
+    
     parser = argparse.ArgumentParser(description='Screen Time Tracker Daemon')
-    parser.add_argument('--interval', '-i', type=int, default=60,
-                       help='Logging interval in seconds (default: 60)')
+    parser.add_argument('--interval', '-i', type=int, default=default_interval,
+                       help=f'Logging interval in seconds (default: {default_interval} from SCREEN_TIME_INTERVAL env var)')
     parser.add_argument('--daemon', '-d', action='store_true',
                        help='Run as daemon (fork to background)')
     parser.add_argument('--pidfile', '-p', 

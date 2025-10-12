@@ -45,11 +45,15 @@ class DaemonManager:
                 self.pid_file.unlink()
             return False
     
-    def start(self, interval=60, install_service=False):
+    def start(self, interval=None, install_service=False):
         """Start the daemon."""
         if self.is_running():
             print("❌ Daemon is already running!")
             return False
+        
+        # Get interval from environment variable if not provided
+        if interval is None:
+            interval = int(os.environ.get('SCREEN_TIME_INTERVAL', '300'))  # 5 minutes default
         
         print(f"🚀 Starting Screen Time Daemon (interval: {interval}s)...")
         
@@ -115,7 +119,7 @@ class DaemonManager:
             print(f"❌ Error stopping daemon: {e}")
             return False
     
-    def restart(self, interval=60):
+    def restart(self, interval=None):
         """Restart the daemon."""
         print("🔄 Restarting daemon...")
         self.stop()
@@ -202,10 +206,13 @@ def main():
     parser = argparse.ArgumentParser(description='Screen Time Daemon Manager')
     subparsers = parser.add_subparsers(dest='command', help='Available commands')
     
+    # Get default interval from environment variable
+    default_interval = int(os.environ.get('SCREEN_TIME_INTERVAL', '300'))  # 5 minutes default
+    
     # Start command
     start_parser = subparsers.add_parser('start', help='Start the daemon')
-    start_parser.add_argument('--interval', '-i', type=int, default=60,
-                             help='Logging interval in seconds (default: 60)')
+    start_parser.add_argument('--interval', '-i', type=int, default=default_interval,
+                             help=f'Logging interval in seconds (default: {default_interval} from SCREEN_TIME_INTERVAL env var)')
     start_parser.add_argument('--install', action='store_true',
                              help='Also install as system service')
     
@@ -214,8 +221,8 @@ def main():
     
     # Restart command
     restart_parser = subparsers.add_parser('restart', help='Restart the daemon')
-    restart_parser.add_argument('--interval', '-i', type=int, default=60,
-                               help='Logging interval in seconds (default: 60)')
+    restart_parser.add_argument('--interval', '-i', type=int, default=default_interval,
+                               help=f'Logging interval in seconds (default: {default_interval} from SCREEN_TIME_INTERVAL env var)')
     
     # Status command
     subparsers.add_parser('status', help='Show daemon status')
