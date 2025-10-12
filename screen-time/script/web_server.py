@@ -226,6 +226,25 @@ async def dashboard(request: Request, days: int = 7):
         logger.error(f"Error in dashboard: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Dashboard error: {str(e)}")
 
+@app.get("/entries", response_class=HTMLResponse)
+async def entries_page(request: Request, days: int = 30, limit: int = 100):
+    """Entries page showing all screen time entries."""
+    logger.info(f"Entries page request - days: {days}, limit: {limit}")
+    
+    try:
+        # Get entries data
+        entries_data = await get_all_entries(days, limit)
+        
+        return templates.TemplateResponse("entries.html", {
+            "request": request,
+            "entries": entries_data,
+            "days": days,
+            "limit": limit
+        })
+    except Exception as e:
+        logger.error(f"Error in entries page: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Entries page error: {str(e)}")
+
 @app.get("/api/stats/summary")
 async def get_summary_stats(days: int = 7):
     """Get summary statistics as JSON."""
@@ -284,6 +303,76 @@ async def log_activity(activity_type: str = "screen_active", duration_seconds: O
         return {"status": "success", "message": "Activity logged successfully"}
     except Exception as e:
         logger.error(f"Error logging activity: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/entries")
+async def get_all_entries(days: int = 30, limit: int = 100):
+    """Get all screen time entries as JSON."""
+    logger.info(f"API request: get_all_entries - days: {days}, limit: {limit}")
+    try:
+        import sqlite3
+        
+        with sqlite3.connect(tracker.db_path) as conn:
+            cursor = conn.cursor()
+            
+            query = '''
+                SELECT 
+                    id,
+                    timestamp,
+                    activity_type,
+                    duration_seconds,
+                    created_at
+                FROM screen_time_logs 
+                WHERE timestamp >= datetime('now', '-{} days')
+                ORDER BY timestamp DESC
+                LIMIT ?
+            '''.format(days)
+            
+            cursor.execute(query, (limit,))
+            results = cursor.fetchall()
+            
+            entries = []
+            for row in results:
+                entries.append({
+                    'id': row[0],
+                    'timestamp': row[1],
+                    'activity_type': row[2],
+                    'duration_seconds': row[3],
+                    'duration_hours': row[3] / 3600 if row[3] else 0,
+                    'created_at': row[4]
+                })
+            
+            logger.info(f"All entries API response: {len(entries)} entries")
+            return entries
+    except Exception as e:
+        logger.error(f"Error in get_all_entries: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.delete("/api/entries/{entry_id}")
+async def delete_entry(entry_id: int):
+    """Delete a specific screen time entry."""
+    logger.info(f"API request: delete_entry - entry_id: {entry_id}")
+    try:
+        import sqlite3
+        
+        with sqlite3.connect(tracker.db_path) as conn:
+            cursor = conn.cursor()
+            
+            # Check if entry exists
+            cursor.execute('SELECT id FROM screen_time_logs WHERE id = ?', (entry_id,))
+            if not cursor.fetchone():
+                raise HTTPException(status_code=404, detail="Entry not found")
+            
+            # Delete the entry
+            cursor.execute('DELETE FROM screen_time_logs WHERE id = ?', (entry_id,))
+            conn.commit()
+            
+            logger.info(f"Entry {entry_id} deleted successfully")
+            return {"status": "success", "message": "Entry deleted successfully"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting entry {entry_id}: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/config")
