@@ -1,0 +1,43 @@
+2025-10-12 19:40:37,789 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 19:40:37,789 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:40:37,790 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:40:37,790 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:40:37,790 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 19:40:37,790 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:40:37,790 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:40:37,790 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:40:37,790 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 19:40:37,791 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 19:40:38,053 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 19:40:43,873 - web_server - INFO - API request: get_summary_stats - days: 7
+2025-10-12 19:40:43,873 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:40:43,874 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:40:43,874 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:40:43,874 - web_server - INFO - Summary stats API response: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 19:41:19,050 - web_server - INFO - API request: get_summary_stats - days: 14
+2025-10-12 19:41:19,050 - web_server - INFO - WebDataService.get_daily_stats called with days=14
+2025-10-12 19:41:19,051 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:41:19,051 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:41:19,051 - web_server - INFO - Summary stats API response: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 19:41:24,412 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 19:41:24,414 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:41:24,415 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:41:24,415 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:41:24,415 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 19:41:24,416 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:41:24,416 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:41:24,416 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:41:24,416 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 19:41:24,417 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 19:41:24,730 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 19:41:24,733 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 19:41:24,734 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:41:24,734 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:41:24,734 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:41:24,734 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 19:41:24,734 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 19:41:24,734 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 10, 0)]
+2025-10-12 19:41:24,734 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 10, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 19:41:24,734 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 19:41:24,734 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 19:41:24,736 - web_server - INFO - Weekly summary retrieved: 7 entries

@@ -15,6 +15,7 @@ Example:
 import os
 import sys
 import argparse
+import logging
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 from pathlib import Path
@@ -22,6 +23,21 @@ from pathlib import Path
 # Add script directory to path for imports
 script_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, script_dir)
+
+# Configure logging
+log_file = os.path.join(script_dir, '..', 'logs', 'web_server.log')
+os.makedirs(os.path.dirname(log_file), exist_ok=True)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler(log_file),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+
+logger = logging.getLogger(__name__)
 
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.templating import Jinja2Templates
@@ -53,7 +69,9 @@ class WebDataService:
     
     def get_daily_stats(self, days: int = 7) -> List[Dict[str, Any]]:
         """Get daily statistics for the last N days."""
+        logger.info(f"WebDataService.get_daily_stats called with days={days}")
         stats = self.tracker.get_screen_time_stats(days)
+        logger.info(f"Raw stats from tracker: {stats}")
         result = []
         
         for date, entries, duration in stats:
@@ -64,6 +82,7 @@ class WebDataService:
                 'duration_seconds': duration or 0
             })
         
+        logger.info(f"Processed daily stats: {result}")
         return result
     
     def get_hourly_stats(self, days: int = 7) -> List[Dict[str, Any]]:
@@ -180,47 +199,91 @@ data_service = WebDataService(tracker)
 @app.get("/", response_class=HTMLResponse)
 async def dashboard(request: Request, days: int = 7):
     """Main dashboard page."""
-    summary_stats = data_service.get_summary_stats(days)
-    daily_stats = data_service.get_daily_stats(days)
-    hourly_stats = data_service.get_hourly_stats(days)
-    weekly_summary = data_service.get_weekly_summary(days)
+    logger.info(f"Dashboard request received - days: {days}")
     
-    return templates.TemplateResponse("dashboard.html", {
-        "request": request,
-        "summary_stats": summary_stats,
-        "daily_stats": daily_stats,
-        "hourly_stats": hourly_stats,
-        "weekly_summary": weekly_summary,
-        "days": days
-    })
+    try:
+        summary_stats = data_service.get_summary_stats(days)
+        logger.info(f"Summary stats retrieved: {summary_stats}")
+        
+        daily_stats = data_service.get_daily_stats(days)
+        logger.info(f"Daily stats retrieved: {len(daily_stats)} entries")
+        
+        hourly_stats = data_service.get_hourly_stats(days)
+        logger.info(f"Hourly stats retrieved: {len(hourly_stats)} entries")
+        
+        weekly_summary = data_service.get_weekly_summary(days)
+        logger.info(f"Weekly summary retrieved: {len(weekly_summary)} entries")
+        
+        return templates.TemplateResponse("dashboard.html", {
+            "request": request,
+            "summary_stats": summary_stats,
+            "daily_stats": daily_stats,
+            "hourly_stats": hourly_stats,
+            "weekly_summary": weekly_summary,
+            "days": days
+        })
+    except Exception as e:
+        logger.error(f"Error in dashboard: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Dashboard error: {str(e)}")
 
 @app.get("/api/stats/summary")
 async def get_summary_stats(days: int = 7):
     """Get summary statistics as JSON."""
-    return data_service.get_summary_stats(days)
+    logger.info(f"API request: get_summary_stats - days: {days}")
+    try:
+        result = data_service.get_summary_stats(days)
+        logger.info(f"Summary stats API response: {result}")
+        return result
+    except Exception as e:
+        logger.error(f"Error in get_summary_stats: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/stats/daily")
 async def get_daily_stats(days: int = 7):
     """Get daily statistics as JSON."""
-    return data_service.get_daily_stats(days)
+    logger.info(f"API request: get_daily_stats - days: {days}")
+    try:
+        result = data_service.get_daily_stats(days)
+        logger.info(f"Daily stats API response: {len(result)} entries")
+        return result
+    except Exception as e:
+        logger.error(f"Error in get_daily_stats: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/stats/hourly")
 async def get_hourly_stats(days: int = 7):
     """Get hourly statistics as JSON."""
-    return data_service.get_hourly_stats(days)
+    logger.info(f"API request: get_hourly_stats - days: {days}")
+    try:
+        result = data_service.get_hourly_stats(days)
+        logger.info(f"Hourly stats API response: {len(result)} entries")
+        return result
+    except Exception as e:
+        logger.error(f"Error in get_hourly_stats: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/stats/weekly")
 async def get_weekly_summary(days: int = 30):
     """Get weekly summary as JSON."""
-    return data_service.get_weekly_summary(days)
+    logger.info(f"API request: get_weekly_summary - days: {days}")
+    try:
+        result = data_service.get_weekly_summary(days)
+        logger.info(f"Weekly summary API response: {len(result)} entries")
+        return result
+    except Exception as e:
+        logger.error(f"Error in get_weekly_summary: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/log")
 async def log_activity(activity_type: str = "screen_active", duration_seconds: Optional[int] = None):
     """Log screen activity via API."""
+    logger.info(f"API request: log_activity - type: {activity_type}, duration: {duration_seconds}")
     try:
         tracker.log_screen_activity(activity_type, duration_seconds)
+        logger.info("Activity logged successfully")
         return {"status": "success", "message": "Activity logged successfully"}
     except Exception as e:
+        logger.error(f"Error logging activity: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/config")
@@ -234,15 +297,19 @@ async def get_config():
 @app.post("/api/sync")
 async def trigger_sync():
     """Trigger manual data sync."""
+    logger.info("API request: trigger_sync")
     try:
         from auto_sync import AutoSyncManager
         auto_sync = AutoSyncManager()
         success = auto_sync.sync_data(force=True)
         if success:
+            logger.info("Data sync completed successfully")
             return {"status": "success", "message": "Data synced successfully"}
         else:
+            logger.warning("Data sync failed")
             return {"status": "error", "message": "Sync failed"}
     except Exception as e:
+        logger.error(f"Error in trigger_sync: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
 def main():
