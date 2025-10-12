@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Screen time tracker logs
+screen-time/logs/
