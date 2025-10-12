@@ -1,61 +1,124 @@
 # Screen Time Tracker
 
-A comprehensive screen time tracking system with web dashboard, daemon service, and automated data synchronization.
+A comprehensive screen time tracking system with web dashboard, automatic data synchronization, and robust daemon management.
 
 ## 🚀 Features
 
-- **Continuous Logging** - Background daemon logs screen activity at configurable intervals
-- **Web Dashboard** - Interactive charts and statistics with real-time updates
-- **Auto-Sync** - Automatic Git synchronization of data
-- **RESTful API** - Programmatic access to all data and statistics
-- **Configurable** - Environment-based configuration system
-- **Data Export** - JSON export functionality
-- **CLI Tools** - Command-line interface for management
+- **Real-time Screen Time Tracking**: Logs screen activity every 5 minutes
+- **Web Dashboard**: Interactive web interface with charts and data visualization
+- **Single Instance Daemon**: Ensures exactly one daemon process is always running
+- **Automatic Data Sync**: Git-based data synchronization with configurable intervals
+- **Robust Management**: Comprehensive daemon control with health monitoring
+- **Clean Architecture**: Well-organized codebase with design patterns and best practices
 
-## 🏗️ Architecture
+## 📁 Project Structure
 
-The system follows a layered architecture with clear separation of concerns:
+```
+screen-time/
+├── daemon.py                 # Main daemon script with single instance enforcement
+├── screentime               # Daemon management script
+├── monitor_daemon.sh        # Health monitoring script
+├── config.env               # Configuration file
+├── requirements.txt         # Python dependencies
+├── setup.py                 # Package installation
+├── data/
+│   └── screen_time.db      # SQLite database
+├── logs/                    # Log files
+├── src/                     # Source code (refactored architecture)
+│   └── screen_time/
+│       ├── core/           # Core functionality
+│       ├── services/       # Business logic services
+│       ├── daemon/         # Daemon management
+│       ├── web/            # Web server and UI
+│       └── cli/            # Command line interface
+└── .knowledge/             # Comprehensive documentation
+```
 
-- **Core Layer** - Database management, tracking logic, configuration
-- **Services Layer** - Data service, sync service, Git integration  
-- **Daemon Layer** - Background process with observer pattern
-- **Web Layer** - FastAPI application with MVC structure
-- **CLI Layer** - Command-line interface for management
+## 🛠️ Installation
 
-### Design Patterns Used
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd wellness-studio/screen-time
+   ```
 
-- **Singleton** - Configuration management
-- **Repository** - Database operations
-- **Strategy** - Activity logging strategies
-- **Observer** - Daemon event handling
-- **Command** - CLI command execution
-- **Facade** - Service layer abstraction
-- **MVC** - Web interface structure
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## 📦 Installation
+3. **Configure settings** (optional):
+   ```bash
+   # Edit config.env to customize settings
+   nano config.env
+   ```
 
-### Prerequisites
+## 🚀 Quick Start
 
-- Python 3.8 or higher
-- Git (for auto-sync functionality)
+### Start the Daemon
+```bash
+# Start the screen time daemon
+./screentime start
 
-### Install from Source
+# Check daemon status
+./screentime status
+
+# Ensure daemon is running (start if not)
+./screentime ensure
+```
+
+### Web Dashboard
+```bash
+# Start the web server
+python -m src.screen_time.web.server
+
+# Open browser to http://localhost:8000
+```
+
+## 📊 Usage
+
+### Daemon Management
 
 ```bash
-# Clone the repository
-git clone https://github.com/prithvi1972/wellness-studio.git
-cd wellness-studio/screen-time
+# Start daemon
+./screentime start
 
-# Install dependencies
-pip install -r requirements.txt
+# Stop daemon
+./screentime stop
 
-# Install the package
-pip install -e .
+# Restart daemon
+./screentime restart
+
+# Check status
+./screentime status
+
+# Ensure daemon is running
+./screentime ensure
+
+# Kill all daemon processes (emergency)
+./screentime kill-all
+```
+
+### Web Interface
+
+- **Dashboard**: `http://localhost:8000` - Main dashboard with charts and statistics
+- **Entries**: `http://localhost:8000/entries` - Detailed view of all screen time entries
+- **API**: `http://localhost:8000/api/` - REST API endpoints for data access
+
+### Monitoring
+
+```bash
+# Run health check
+./monitor_daemon.sh
+
+# Add to crontab for automatic monitoring (every 5 minutes)
+crontab -e
+# Add: */5 * * * * /path/to/screen-time/monitor_daemon.sh
 ```
 
 ## ⚙️ Configuration
 
-Create a `config.env` file or set environment variables:
+Edit `config.env` to customize settings:
 
 ```bash
 # Logging interval in seconds (300 = 5 minutes)
@@ -64,159 +127,113 @@ SCREEN_TIME_INTERVAL=300
 # Auto-sync interval in hours
 AUTO_SYNC_INTERVAL_HOURS=6
 
-# Web server configuration
-WEB_HOST=127.0.0.1
-WEB_PORT=8000
-
-# Database configuration
+# Database path
 DATABASE_PATH=data/screen_time.db
+
+# Log level
+LOG_LEVEL=INFO
 ```
 
-## 🚀 Quick Start
+## 🗄️ Database Schema
 
-### 1. Start the Daemon
+### screen_time_logs
+- `id` - Primary key
+- `timestamp` - Activity timestamp
+- `session_start` - Session start time
+- `session_end` - Session end time
+- `duration_seconds` - Activity duration
+- `activity_type` - Type of activity (default: 'screen_active')
+- `created_at` - Record creation time
 
-```bash
-# Start daemon with default settings
-screen-time daemon start
-
-# Start with custom interval (5 minutes)
-screen-time daemon start --interval 300
-
-# Start as background daemon
-screen-time daemon start --daemon
-
-# Install as system service (auto-start on boot)
-screen-time daemon install
-```
-
-### 2. Start the Web Server
-
-```bash
-# Start web server
-screen-time web start
-
-# Start on different host/port
-screen-time web start --host 0.0.0.0 --port 8080
-
-# Start in debug mode
-screen-time web start --debug
-```
-
-### 3. Access the Dashboard
-
-Open your browser and navigate to:
-- **Dashboard**: http://localhost:8000
-- **API Documentation**: http://localhost:8000/docs
-- **Entries Table**: http://localhost:8000/entries
-
-## 📊 Usage
-
-### CLI Commands
-
-```bash
-# Daemon management
-screen-time daemon start [--interval SECONDS] [--daemon] [--install]
-screen-time daemon stop
-screen-time daemon restart [--interval SECONDS]
-screen-time daemon status
-screen-time daemon install
-screen-time daemon uninstall
-
-# Web server management
-screen-time web start [--host HOST] [--port PORT] [--debug]
-screen-time web stop
-screen-time web status
-```
-
-### API Usage
-
-```python
-import requests
-
-# Get summary statistics
-response = requests.get('http://localhost:8000/api/stats/summary?days=7')
-stats = response.json()
-
-# Log screen activity
-response = requests.post('http://localhost:8000/api/log', 
-                        json={'activity_type': 'screen_active', 'duration_seconds': 300})
-
-# Get recent entries
-response = requests.get('http://localhost:8000/api/entries?days=30&limit=50')
-entries = response.json()
-```
-
-### cURL Examples
-
-```bash
-# Get summary stats
-curl "http://localhost:8000/api/stats/summary?days=7"
-
-# Log activity
-curl -X POST "http://localhost:8000/api/log" \
-     -H "Content-Type: application/json" \
-     -d '{"activity_type": "screen_active", "duration_seconds": 300}'
-
-# Get entries
-curl "http://localhost:8000/api/entries?days=30&limit=50"
-```
-
-## 📁 Project Structure
-
-```
-screen-time/
-├── src/screen_time/          # Main package
-│   ├── core/                 # Core business logic
-│   ├── services/             # Service layer
-│   ├── daemon/               # Background daemon
-│   ├── web/                  # Web interface
-│   ├── cli/                  # Command-line interface
-│   └── utils/                # Utility functions
-├── data/                     # Database files
-├── logs/                     # Log files
-├── .knowledge/               # Knowledge base
-├── requirements.txt          # Python dependencies
-├── setup.py                  # Package setup
-└── README.md                 # This file
-```
+### runtime_config
+- `id` - Primary key
+- `config_key` - Configuration key
+- `config_value` - Configuration value
+- `description` - Configuration description
+- `updated_at` - Last update time
+- `created_at` - Creation time
 
 ## 🔧 Development
 
-### Setup Development Environment
+### Architecture
+
+The project follows a clean, layered architecture:
+
+- **Core Layer**: Database, models, configuration
+- **Services Layer**: Business logic, data access, synchronization
+- **Daemon Layer**: Background process management
+- **Web Layer**: FastAPI server and UI components
+- **CLI Layer**: Command-line interface
+
+### Design Patterns
+
+- **Singleton**: Configuration management
+- **Repository**: Database operations
+- **Strategy**: Sync and activity logging
+- **Observer**: Daemon event handling
+- **Command**: CLI operations
+- **Facade**: Service layer abstraction
+- **MVC**: Web interface organization
+
+### Running Tests
 
 ```bash
-# Install development dependencies
-pip install -e ".[dev]"
+# Run all tests
+python -m pytest tests/
 
-# Run tests
-pytest
-
-# Format code
-black src/
-
-# Lint code
-flake8 src/
-
-# Type checking
-mypy src/
+# Run specific test file
+python -m pytest tests/test_daemon.py
 ```
-
-### Adding New Features
-
-1. **New Activity Types**: Implement `ActivityStrategy` in `core/tracker.py`
-2. **New API Endpoints**: Add to `web/api.py`
-3. **New CLI Commands**: Add to `cli/` directory
-4. **New Services**: Add to `services/` directory
 
 ## 📚 Documentation
 
 Comprehensive documentation is available in the `.knowledge/` directory:
 
-- [Architecture Overview](.knowledge/architecture/overview.md)
-- [API Reference](.knowledge/api/reference.md)
-- [Deployment Guide](.knowledge/deployment/guide.md)
-- [Development Setup](.knowledge/development/setup.md)
+- **Architecture Overview**: System design and patterns
+- **API Reference**: Complete API documentation
+- **Refactoring Summary**: Code organization and improvements
+- **Usage Examples**: Common use cases and workflows
+
+## 🚨 Troubleshooting
+
+### Daemon Issues
+
+```bash
+# Check if daemon is running
+./screentime status
+
+# View daemon logs
+tail -f logs/daemon.log
+
+# Kill all daemon processes
+./screentime kill-all
+
+# Restart daemon
+./screentime restart
+```
+
+### Database Issues
+
+```bash
+# Check database integrity
+sqlite3 data/screen_time.db "PRAGMA integrity_check;"
+
+# View recent entries
+sqlite3 data/screen_time.db "SELECT * FROM screen_time_logs ORDER BY id DESC LIMIT 10;"
+
+# Reset database (WARNING: deletes all data)
+rm data/screen_time.db
+```
+
+### Web Server Issues
+
+```bash
+# Check web server logs
+tail -f logs/web_server.log
+
+# Test API endpoints
+curl http://localhost:8000/api/stats/summary
+```
 
 ## 🤝 Contributing
 
@@ -228,37 +245,11 @@ Comprehensive documentation is available in the `.knowledge/` directory:
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🐛 Troubleshooting
+## 🙏 Acknowledgments
 
-### Common Issues
-
-1. **Daemon won't start**: Check if port is already in use
-2. **Database errors**: Verify database file permissions
-3. **Git sync fails**: Check Git configuration and remote URL
-4. **Web server errors**: Check host/port configuration
-
-### Logs
-
-Check log files for detailed error information:
-- Daemon logs: `logs/daemon.log`
-- Web server logs: `logs/web_server.log`
-
-### Support
-
-For issues and questions:
-- Create an issue on GitHub
-- Check the knowledge base documentation
-- Review log files for error details
-
-## 🎯 Roadmap
-
-- [ ] Authentication and user management
-- [ ] Mobile app integration
-- [ ] Advanced analytics and insights
-- [ ] Data backup and restore
-- [ ] Multi-user support
-- [ ] Plugin system for custom activity types
-- [ ] Real-time notifications
-- [ ] Data visualization improvements
+- Built with Python, FastAPI, and SQLite
+- Web interface uses Bootstrap and Chart.js
+- Designed with clean architecture principles
+- Implements robust daemon management patterns

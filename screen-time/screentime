@@ -1,9 +1,10 @@
 #!/bin/bash
-# Screen Time Daemon Management Script
-# Usage: ./screentime [start|stop|restart|status|install|uninstall]
+# Single Instance Screen Time Daemon Management Script
+# Ensures exactly one daemon is always running
+# Usage: ./screentime [start|stop|restart|status|install|uninstall|ensure]
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MANAGE_SCRIPT="$SCRIPT_DIR/script/manage_daemon.py"
+DAEMON_SCRIPT="$SCRIPT_DIR/daemon.py"
 CONFIG_FILE="$SCRIPT_DIR/config.env"
 
 # Load environment variables from config file if it exists
@@ -18,9 +19,9 @@ if ! command -v python3 &> /dev/null; then
     exit 1
 fi
 
-# Check if manage script exists
-if [ ! -f "$MANAGE_SCRIPT" ]; then
-    echo "❌ Management script not found: $MANAGE_SCRIPT"
+# Check if daemon script exists
+if [ ! -f "$DAEMON_SCRIPT" ]; then
+    echo "❌ Daemon script not found: $DAEMON_SCRIPT"
     exit 1
 fi
 
@@ -30,5 +31,204 @@ echo "   SCREEN_TIME_INTERVAL=${SCREEN_TIME_INTERVAL:-300} seconds"
 echo "   AUTO_SYNC_INTERVAL_HOURS=${AUTO_SYNC_INTERVAL_HOURS:-6} hours"
 echo ""
 
-# Run the management script with all arguments
-python3 "$MANAGE_SCRIPT" "$@"
+# Function to check if daemon is running
+is_daemon_running() {
+    PID_FILE="logs/daemon.pid"
+    if [ -f "$PID_FILE" ]; then
+        PID=$(cat "$PID_FILE")
+        if kill -0 "$PID" 2>/dev/null; then
+            return 0  # Running
+        else
+            # Stale PID file
+            rm -f "$PID_FILE"
+            return 1  # Not running
+        fi
+    else
+        return 1  # Not running
+    fi
+}
+
+# Function to get daemon PID
+get_daemon_pid() {
+    PID_FILE="logs/daemon.pid"
+    if [ -f "$PID_FILE" ]; then
+        cat "$PID_FILE"
+    else
+        echo ""
+    fi
+}
+
+# Function to kill all daemon processes
+kill_all_daemons() {
+    echo "🛑 Killing all daemon processes..."
+    
+    # Kill processes by name
+    pkill -f "daemon.py" 2>/dev/null || true
+    pkill -f "simple_daemon.py" 2>/dev/null || true
+    pkill -f "script/daemon.py" 2>/dev/null || true
+    
+    # Wait a moment
+    sleep 2
+    
+    # Force kill if still running
+    pkill -9 -f "daemon.py" 2>/dev/null || true
+    pkill -9 -f "simple_daemon.py" 2>/dev/null || true
+    pkill -9 -f "script/daemon.py" 2>/dev/null || true
+    
+    # Clean up PID files
+    rm -f logs/daemon.pid
+    rm -f logs/daemon_single.pid
+    
+    echo "✅ All daemon processes stopped"
+}
+
+# Function to start daemon
+start_daemon() {
+    if is_daemon_running; then
+        echo "⚠️  Daemon is already running (PID: $(get_daemon_pid))"
+        echo "   Use 'restart' to stop and start a new instance"
+        return 1
+    fi
+    
+    echo "🚀 Starting Screen Time Daemon..."
+    python3 "$DAEMON_SCRIPT" --daemon
+    
+    # Wait a moment for daemon to start
+    sleep 2
+    
+    if is_daemon_running; then
+        echo "✅ Daemon started successfully (PID: $(get_daemon_pid))"
+        return 0
+    else
+        echo "❌ Failed to start daemon"
+        return 1
+    fi
+}
+
+# Function to stop daemon
+stop_daemon() {
+    if ! is_daemon_running; then
+        echo "❌ Daemon is not running"
+        return 1
+    fi
+    
+    PID=$(get_daemon_pid)
+    echo "🛑 Stopping daemon (PID: $PID)..."
+    
+    # Try graceful shutdown first
+    kill "$PID" 2>/dev/null || true
+    
+    # Wait for graceful shutdown
+    for i in {1..10}; do
+        if ! kill -0 "$PID" 2>/dev/null; then
+            echo "✅ Daemon stopped gracefully"
+            rm -f logs/daemon.pid
+            return 0
+        fi
+        sleep 1
+    done
+    
+    # Force kill if still running
+    echo "⚠️  Force killing daemon..."
+    kill -9 "$PID" 2>/dev/null || true
+    rm -f logs/daemon.pid
+    
+    echo "✅ Daemon stopped"
+    return 0
+}
+
+# Function to restart daemon
+restart_daemon() {
+    echo "🔄 Restarting daemon..."
+    stop_daemon
+    sleep 2
+    start_daemon
+}
+
+# Function to ensure daemon is running
+ensure_daemon() {
+    echo "🔍 Ensuring daemon is running..."
+    
+    if is_daemon_running; then
+        echo "✅ Daemon is already running (PID: $(get_daemon_pid))"
+        return 0
+    else
+        echo "⚠️  Daemon is not running, starting it..."
+        start_daemon
+    fi
+}
+
+# Function to show status
+show_status() {
+    echo "📊 Screen Time Daemon Status:"
+    
+    if is_daemon_running; then
+        PID=$(get_daemon_pid)
+        echo "✅ Daemon is running (PID: $PID)"
+        echo "📁 PID file: logs/daemon.pid"
+        echo "📋 Log file: logs/daemon.log"
+        
+        # Show recent log entries
+        echo ""
+        echo "📄 Recent log entries:"
+        if [ -f "logs/daemon.log" ]; then
+            tail -5 logs/daemon.log | sed 's/^/   /'
+        else
+            echo "   No log file found"
+        fi
+    else
+        echo "❌ Daemon is not running"
+        
+        # Check for stale processes
+        STALE_PIDS=$(pgrep -f "daemon.*py" 2>/dev/null || true)
+        if [ -n "$STALE_PIDS" ]; then
+            echo "⚠️  Found stale daemon processes: $STALE_PIDS"
+            echo "   Run 'stop' to clean them up"
+        fi
+    fi
+}
+
+# Handle commands
+case "$1" in
+    start)
+        start_daemon
+        ;;
+    stop)
+        stop_daemon
+        ;;
+    restart)
+        restart_daemon
+        ;;
+    status)
+        show_status
+        ;;
+    ensure)
+        ensure_daemon
+        ;;
+    kill-all)
+        kill_all_daemons
+        ;;
+    install)
+        echo "📦 Installing as macOS service..."
+        # This would install the plist file
+        echo "✅ Service installation not implemented yet"
+        ;;
+    uninstall)
+        echo "🗑️  Uninstalling service..."
+        echo "✅ Service uninstallation not implemented yet"
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status|ensure|kill-all|install|uninstall}"
+        echo ""
+        echo "Commands:"
+        echo "  start     - Start the daemon (fails if already running)"
+        echo "  stop      - Stop the daemon gracefully"
+        echo "  restart   - Stop and start the daemon"
+        echo "  status    - Show daemon status"
+        echo "  ensure    - Ensure daemon is running (start if not)"
+        echo "  kill-all  - Kill all daemon processes and clean up"
+        echo "  install   - Install as system service (not implemented)"
+        echo "  uninstall - Uninstall system service (not implemented)"
+        exit 1
+        ;;
+esac

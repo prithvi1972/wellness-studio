@@ -9,7 +9,8 @@ import signal
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import List, Callable
+from typing import List, Callable, Optional
+from abc import ABC, abstractmethod
 
 from ..core.config import Config
 from ..core.tracker import ScreenTimeTracker

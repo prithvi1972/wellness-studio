@@ -6,6 +6,7 @@ import logging
 from datetime import datetime, timedelta
 from typing import Tuple, Optional
 from pathlib import Path
+from abc import ABC, abstractmethod
 
 from ..core.config import Config
 from ..core.database import DatabaseManager

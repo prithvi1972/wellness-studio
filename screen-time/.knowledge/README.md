@@ -1,108 +1,138 @@
 # Screen Time Tracker - Knowledge Base
 
-This knowledge base contains comprehensive documentation about the Screen Time Tracker system, designed to provide context for LLMs and coding agents.
+This knowledge base contains comprehensive documentation about the Screen Time Tracker project, designed to provide context for LLMs and coding agents working on this codebase.
 
-## 📁 Structure
+## 📚 Contents
 
-- **architecture/** - System architecture and design patterns
-- **api/** - API documentation and endpoints
-- **deployment/** - Deployment and configuration guides
-- **development/** - Development setup and guidelines
+### Architecture & Design
+- **[Architecture Overview](architecture/overview.md)** - System design, patterns, and structure
+- **[Refactoring Summary](REFACTORING_SUMMARY.md)** - Code organization and improvements
 
-## 🎯 Quick Overview
+### API & Integration
+- **[API Reference](api/reference.md)** - Complete API documentation
+- **[Database Schema](database/schema.md)** - Database structure and relationships
 
-The Screen Time Tracker is a comprehensive system for monitoring and visualizing screen usage time. It consists of:
+### Development & Maintenance
+- **[Development Guide](development/guide.md)** - Setup, testing, and contribution guidelines
+- **[Troubleshooting](troubleshooting/common_issues.md)** - Common problems and solutions
 
-1. **Core Components** - Database management, tracking logic, configuration
-2. **Services Layer** - Data service, sync service, Git integration
-3. **Daemon System** - Background process for continuous logging
-4. **Web Interface** - Dashboard and API for data visualization
-5. **CLI Tools** - Command-line interface for management
+### Operations & Deployment
+- **[Daemon Management](operations/daemon.md)** - Daemon setup, monitoring, and maintenance
+- **[Web Server](operations/web_server.md)** - Web interface setup and configuration
 
-## 🏗️ Architecture
+## 🎯 Quick Reference
 
-### Design Patterns Used
+### Key Files
+- `daemon.py` - Main daemon script with single instance enforcement
+- `screentime` - Daemon management script
+- `src/screen_time/` - Refactored source code with clean architecture
+- `config.env` - Configuration settings
+- `data/screen_time.db` - SQLite database
 
-- **Singleton** - Configuration management
-- **Repository** - Database operations
-- **Strategy** - Activity logging strategies
-- **Observer** - Daemon event handling
-- **Command** - CLI command execution
-- **Facade** - Service layer abstraction
-- **MVC** - Web interface structure
+### Key Commands
+```bash
+# Daemon management
+./screentime start|stop|restart|status|ensure
 
-### Package Structure
+# Web server
+python -m src.screen_time.web.server
 
-```
-src/screen_time/
-├── core/           # Core business logic
-├── services/       # Service layer
-├── daemon/         # Background daemon
-├── web/            # Web interface
-├── cli/            # Command-line interface
-└── utils/          # Utility functions
+# Health monitoring
+./monitor_daemon.sh
 ```
 
-## 🔧 Key Features
+### Key Features
+- **Single Instance Daemon**: Prevents multiple daemon processes
+- **5-Minute Logging**: Configurable screen activity tracking
+- **Web Dashboard**: Interactive charts and data visualization
+- **Automatic Sync**: Git-based data synchronization
+- **Robust Management**: Comprehensive daemon control
 
-- **Continuous Logging** - Background daemon logs screen activity
-- **Web Dashboard** - Interactive charts and statistics
-- **Auto-Sync** - Automatic Git synchronization
-- **Configurable** - Environment-based configuration
-- **RESTful API** - Programmatic access to data
-- **Data Export** - JSON export functionality
+## 🏗️ Architecture Highlights
 
-## 📊 Data Model
+### Design Patterns
+- **Singleton**: Configuration management
+- **Repository**: Database operations
+- **Strategy**: Sync and activity logging
+- **Observer**: Daemon event handling
+- **Command**: CLI operations
+- **Facade**: Service layer abstraction
+- **MVC**: Web interface organization
 
-### ScreenTimeEntry
-- `id` - Primary key
-- `timestamp` - When activity occurred
-- `session_start` - Session start time
-- `session_end` - Session end time
-- `duration_seconds` - Activity duration
-- `activity_type` - Type of activity
-- `created_at` - Record creation time
+### Key Components
+- **Core Layer**: Database, models, configuration
+- **Services Layer**: Business logic, data access, synchronization
+- **Daemon Layer**: Background process management
+- **Web Layer**: FastAPI server and UI components
+- **CLI Layer**: Command-line interface
 
-### RuntimeConfig
-- `id` - Primary key
-- `config_key` - Configuration key
-- `config_value` - Configuration value
-- `description` - Human-readable description
-- `updated_at` - Last update time
-- `created_at` - Creation time
+## 🔧 Development Context
+
+### Code Quality
+- Clean, well-organized codebase
+- Comprehensive error handling
+- Type hints throughout
+- Comprehensive logging
+- Single responsibility principle
+
+### Testing
+- Unit tests for core functionality
+- Integration tests for daemon
+- Web server testing
+- Database operation testing
+
+### Maintenance
+- Regular health monitoring
+- Automatic daemon restart
+- Log rotation and cleanup
+- Database maintenance
+
+## 📊 Data Flow
+
+1. **Daemon** logs screen activity every 5 minutes
+2. **Database** stores activity data in SQLite
+3. **Web Server** provides API and dashboard
+4. **Sync Service** periodically commits data to Git
+5. **Monitoring** ensures daemon health
 
 ## 🚀 Getting Started
 
-### Installation
-```bash
-cd screen-time
-pip install -r requirements.txt
-```
+1. **Setup**: Follow main README installation steps
+2. **Start Daemon**: `./screentime start`
+3. **Start Web Server**: `python -m src.screen_time.web.server`
+4. **Access Dashboard**: Open http://localhost:8000
+5. **Monitor**: Use `./screentime status` and `./monitor_daemon.sh`
 
-### Configuration
-Set environment variables or edit `config.env`:
-```bash
-SCREEN_TIME_INTERVAL=300  # 5 minutes
-AUTO_SYNC_INTERVAL_HOURS=6
-WEB_HOST=127.0.0.1
-WEB_PORT=8000
-```
+## 📝 Recent Changes
 
-### Running
-```bash
-# Start daemon
-python -m screen_time.cli.main daemon start
+### Final Cleanup (Latest)
+- Consolidated daemon scripts into single `daemon.py`
+- Removed redundant files and scripts
+- Updated all documentation
+- Implemented single instance enforcement
+- Cleaned up file structure and naming
 
-# Start web server
-python -m screen_time.cli.main web start
+### Refactoring
+- Reorganized code into `src/` directory
+- Implemented design patterns
+- Created service layer architecture
+- Added comprehensive error handling
+- Improved code quality and maintainability
 
-# Check status
-python -m screen_time.cli.main daemon status
-```
+## 🤝 Contributing
 
-## 📚 Documentation
+When working on this codebase:
+1. Review the architecture documentation
+2. Follow the established patterns
+3. Maintain code quality standards
+4. Update documentation as needed
+5. Test thoroughly before committing
 
-- [Architecture Overview](architecture/overview.md)
-- [API Reference](api/reference.md)
-- [Deployment Guide](deployment/guide.md)
-- [Development Setup](development/setup.md)
+## 📞 Support
+
+For questions or issues:
+1. Check the troubleshooting guide
+2. Review the architecture documentation
+3. Check daemon logs: `logs/daemon.log`
+4. Check web server logs: `logs/web_server.log`
+5. Use the management scripts for daemon control

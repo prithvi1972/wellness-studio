@@ -4,7 +4,7 @@ Data service using Facade pattern
 
 import logging
 from typing import List, Dict, Any, Optional
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from ..core.config import Config
 from ..core.database import DatabaseManager
