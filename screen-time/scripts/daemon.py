@@ -108,6 +108,27 @@ class ScreenTimeDaemon:
         except (ValueError, OSError, FileNotFoundError):
             return False
     
+    def _check_auto_sync(self):
+        """Check if auto-sync should be performed"""
+        try:
+            # Import and run auto-sync
+            import subprocess
+            import sys
+            
+            auto_sync_script = Path(__file__).parent / "auto_sync.py"
+            if auto_sync_script.exists():
+                result = subprocess.run([sys.executable, str(auto_sync_script)], 
+                                      capture_output=True, text=True, timeout=60)
+                if result.returncode == 0:
+                    self.logger.info("Auto-sync completed successfully")
+                else:
+                    self.logger.warning(f"Auto-sync failed: {result.stderr}")
+            else:
+                self.logger.warning("Auto-sync script not found")
+                
+        except Exception as e:
+            self.logger.error(f"Error during auto-sync check: {e}")
+    
     def _cleanup_pid_file(self):
         """Clean up PID file on exit"""
         if self.pid_file_handle:
@@ -180,6 +201,16 @@ class ScreenTimeDaemon:
         try:
             while self.running:
                 self.log_activity()
+                
+                # Check for auto-sync (every 10th iteration to avoid too frequent checks)
+                if hasattr(self, 'sync_counter'):
+                    self.sync_counter += 1
+                else:
+                    self.sync_counter = 0
+                
+                if self.sync_counter >= 10:  # Check every 10 iterations (50 minutes with 5-min intervals)
+                    self.sync_counter = 0
+                    self._check_auto_sync()
                 
                 # Sleep for the specified interval
                 time.sleep(self.interval_seconds)
