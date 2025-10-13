@@ -109,8 +109,9 @@ class AutoSyncManager:
             project_root = Path(__file__).parent.parent.parent
             os.chdir(project_root)
             
-            # Add database file
-            subprocess.run(['git', 'add', 'screen-time/data/screen_time.db'], 
+            # Add database file (relative to project root)
+            db_relative_path = str(DATABASE_PATH.relative_to(project_root))
+            subprocess.run(['git', 'add', db_relative_path], 
                          check=True, capture_output=True, text=True)
             
             # Check if there are changes to commit

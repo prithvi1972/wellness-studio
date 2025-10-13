@@ -14,8 +14,11 @@ import atexit
 from datetime import datetime
 from pathlib import Path
 
-# Database configuration
-DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'screen_time.db')
+# Database configuration - use centralized config
+import sys
+sys.path.append(str(Path(__file__).parent.parent))
+from config import DATABASE_PATH
+DB_PATH = str(DATABASE_PATH)
 
 class ScreenTimeDaemon:
     def __init__(self, interval_seconds=300, pid_file="logs/daemon.pid"):
