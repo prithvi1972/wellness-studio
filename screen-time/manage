@@ -27,6 +27,7 @@ show_help() {
     echo "  status          Show daemon status"
     echo "  restart         Restart daemon"
     echo "  logs            Show daemon logs"
+    echo "  sync            Run manual data sync to git"
     echo "  help            Show this help message"
     echo ""
     echo "Examples:"
@@ -59,6 +60,10 @@ case "${1:-help}" in
     "logs")
         echo -e "${BLUE}📋 Showing daemon logs...${NC}"
         tail -f logs/daemon.log
+        ;;
+    "sync")
+        echo -e "${GREEN}🔄 Running manual sync...${NC}"
+        python3 scripts/auto_sync.py
         ;;
     "help"|*)
         show_help
