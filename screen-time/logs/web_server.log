@@ -2391,3 +2391,8 @@ jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '
 2025-10-13 17:49:20,416 - __main__ - INFO - Starting web server on 127.0.0.1:8000
 2025-10-13 17:50:07,797 - __main__ - INFO - Starting web server on 127.0.0.1:8000
 2025-10-13 17:50:50,669 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 17:54:30,611 - web_server - ERROR - Entries page error: [Errno 2] No such file or directory: 'professional_entries.html'
+2025-10-13 17:54:35,607 - web_server - ERROR - Dashboard error: [Errno 2] No such file or directory: 'professional_dashboard.html'
+2025-10-13 17:56:07,231 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 17:56:15,346 - web_server - ERROR - Dashboard error: [Errno 2] No such file or directory: 'professional_dashboard.html'
+2025-10-13 17:56:48,356 - __main__ - INFO - Starting web server on 127.0.0.1:8000

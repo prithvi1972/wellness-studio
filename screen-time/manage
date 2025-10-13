@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# Screen Time Management Script
+# This script provides easy access to all screen time functionality
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+show_help() {
+    echo -e "${BLUE}Screen Time Management Script${NC}"
+    echo ""
+    echo "Usage: $0 [COMMAND]"
+    echo ""
+    echo "Commands:"
+    echo "  start-server    Start the web server"
+    echo "  start-daemon    Start the screen time daemon"
+    echo "  stop-daemon     Stop the screen time daemon"
+    echo "  status          Show daemon status"
+    echo "  restart         Restart daemon"
+    echo "  logs            Show daemon logs"
+    echo "  help            Show this help message"
+    echo ""
+    echo "Examples:"
+    echo "  $0 start-server    # Start web dashboard"
+    echo "  $0 start-daemon    # Start background tracking"
+    echo "  $0 status          # Check if daemon is running"
+}
+
+case "${1:-help}" in
+    "start-server")
+        echo -e "${GREEN}🚀 Starting web server...${NC}"
+        ./start_server.sh
+        ;;
+    "start-daemon")
+        echo -e "${GREEN}🚀 Starting daemon...${NC}"
+        ./scripts/screentime start
+        ;;
+    "stop-daemon")
+        echo -e "${YELLOW}🛑 Stopping daemon...${NC}"
+        ./scripts/screentime stop
+        ;;
+    "status")
+        echo -e "${BLUE}📊 Checking daemon status...${NC}"
+        ./scripts/screentime status
+        ;;
+    "restart")
+        echo -e "${YELLOW}🔄 Restarting daemon...${NC}"
+        ./scripts/screentime restart
+        ;;
+    "logs")
+        echo -e "${BLUE}📋 Showing daemon logs...${NC}"
+        tail -f logs/daemon.log
+        ;;
+    "help"|*)
+        show_help
+        ;;
+esac

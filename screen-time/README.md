@@ -15,25 +15,33 @@ A comprehensive screen time tracking system with web dashboard, automatic data s
 
 ```
 screen-time/
-├── daemon.py                    # Main daemon script with single instance enforcement
-├── web_server.py               # FastAPI web server
-├── screentime                  # Daemon management script
-├── start_server.sh             # Full setup script for web server
-├── start.sh                    # Quick start script for web server
-├── config.env                  # Configuration file
-├── requirements.txt            # Python dependencies
-├── professional_dashboard.html # Main dashboard UI
-├── professional_entries.html   # Entries page UI
-├── com.prithvi.screentime.plist # macOS LaunchAgent configuration
-├── data/
+├── manage                      # Main management script (start/stop everything)
+├── web_server.py              # FastAPI web server
+├── config.py                  # Centralized configuration
+├── config.env                 # Environment variables
+├── requirements.txt           # Python dependencies
+├── start_server.sh            # Full setup script for web server
+├── start.sh                   # Quick start script for web server
+├── templates/                 # HTML templates
+│   ├── dashboard.html         # Main dashboard UI
+│   └── entries.html           # Entries page UI
+├── static/                    # Static assets (CSS, JS)
+│   ├── css/
+│   └── js/
+├── scripts/                   # Daemon and system scripts
+│   ├── daemon.py              # Main daemon script
+│   ├── screentime             # Daemon management script
+│   └── com.prithvi.screentime.plist # macOS LaunchAgent
+├── docs/                      # Documentation
+│   ├── DAEMON_README.md       # Daemon-specific documentation
+│   └── STARTUP_README.md      # Server startup documentation
+├── data/                      # Data storage
 │   └── screen_time.db         # SQLite database (committed to git)
-├── logs/                       # Log files (gitignored)
+├── logs/                      # Log files (gitignored)
 │   ├── daemon.log
 │   ├── daemon.pid
 │   └── web_server.log
-├── README.md                   # This file
-├── DAEMON_README.md           # Daemon-specific documentation
-└── STARTUP_README.md          # Server startup documentation
+└── README.md                  # This file
 ```
 
 ## 🛠️ Installation
@@ -57,28 +65,27 @@ screen-time/
 
 ## 🚀 Quick Start
 
-### Start the Daemon
+### Using the Management Script (Recommended)
 ```bash
-# Start the screen time daemon
-./screentime start
+# Start everything
+./manage start-server    # Start web dashboard
+./manage start-daemon    # Start background tracking
 
-# Check daemon status
-./screentime status
+# Check status
+./manage status          # Check daemon status
+./manage logs            # View daemon logs
 
-# Ensure daemon is running (start if not)
-./screentime ensure
+# Stop daemon
+./manage stop-daemon     # Stop background tracking
 ```
 
-### Web Dashboard
+### Manual Start
 ```bash
-# Option 1: Full setup (recommended)
+# Start the screen time daemon
+./scripts/screentime start
+
+# Start web dashboard
 ./start_server.sh
-
-# Option 2: Quick start
-./start.sh
-
-# Option 3: Manual start
-python3 web_server.py --host 127.0.0.1 --port 8000
 
 # Open browser to http://localhost:8000
 ```
@@ -88,23 +95,20 @@ python3 web_server.py --host 127.0.0.1 --port 8000
 ### Daemon Management
 
 ```bash
-# Start daemon
-./screentime start
+# Using management script (recommended)
+./manage start-daemon    # Start daemon
+./manage stop-daemon     # Stop daemon
+./manage restart         # Restart daemon
+./manage status          # Check status
+./manage logs            # View logs
 
-# Stop daemon
-./screentime stop
-
-# Restart daemon
-./screentime restart
-
-# Check status
-./screentime status
-
-# Ensure daemon is running
-./screentime ensure
-
-# Kill all daemon processes (emergency)
-./screentime kill-all
+# Using daemon script directly
+./scripts/screentime start
+./scripts/screentime stop
+./scripts/screentime restart
+./scripts/screentime status
+./scripts/screentime ensure
+./scripts/screentime kill-all
 ```
 
 ### Web Interface

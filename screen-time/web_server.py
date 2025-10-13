@@ -16,14 +16,13 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, JSONResponse
 import uvicorn
+from config import DATABASE_PATH, LOG_DIR, WEB_HOST, WEB_PORT, LOG_LEVEL
 
 # Database configuration
-DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'screen_time.db')
+DB_PATH = str(DATABASE_PATH)
 
 # Setup logging
-log_dir = Path("logs")
-log_dir.mkdir(exist_ok=True)
-log_file = log_dir / "web_server.log"
+log_file = LOG_DIR / "web_server.log"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -44,11 +43,12 @@ app = FastAPI(
 
 # Setup static files and templates
 script_dir = Path(__file__).parent
-static_dir = script_dir / "src" / "screen_time" / "web" / "static"
-templates_dir = script_dir / "src" / "screen_time" / "web" / "templates"
+templates_dir = script_dir / "templates"
+static_dir = script_dir / "static"
 
-app.mount("/static", StaticFiles(directory=static_dir), name="static")
-templates = Jinja2Templates(directory=templates_dir)
+# Mount static files if directory exists
+if static_dir.exists():
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 def get_db_connection():
     """Get database connection"""
@@ -236,7 +236,7 @@ async def dashboard(request: Request, days: int = 7):
         hourly_stats = get_hourly_stats(days)
         
         # Return professional dashboard
-        with open("professional_dashboard.html", "r") as f:
+        with open(templates_dir / "dashboard.html", "r") as f:
             html_content = f.read()
         return HTMLResponse(content=html_content)
     except Exception as e:
@@ -250,7 +250,7 @@ async def entries_page(request: Request, days: int = 30, limit: int = 100):
         entries = get_all_entries(days, limit)
         
         # Return professional entries page
-        with open("professional_entries.html", "r") as f:
+        with open(templates_dir / "entries.html", "r") as f:
             html_content = f.read()
         return HTMLResponse(content=html_content)
     except Exception as e:
@@ -322,8 +322,8 @@ def main():
     import argparse
     
     parser = argparse.ArgumentParser(description='Screen Time Tracker Web Server')
-    parser.add_argument('--host', default='127.0.0.1', help='Host to bind to')
-    parser.add_argument('--port', type=int, default=8000, help='Port to bind to')
+    parser.add_argument('--host', default=WEB_HOST, help='Host to bind to')
+    parser.add_argument('--port', type=int, default=WEB_PORT, help='Port to bind to')
     parser.add_argument('--reload', action='store_true', help='Enable auto-reload')
     
     args = parser.parse_args()
