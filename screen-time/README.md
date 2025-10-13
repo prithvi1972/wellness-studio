@@ -15,23 +15,25 @@ A comprehensive screen time tracking system with web dashboard, automatic data s
 
 ```
 screen-time/
-├── daemon.py                 # Main daemon script with single instance enforcement
-├── screentime               # Daemon management script
-├── monitor_daemon.sh        # Health monitoring script
-├── config.env               # Configuration file
-├── requirements.txt         # Python dependencies
-├── setup.py                 # Package installation
+├── daemon.py                    # Main daemon script with single instance enforcement
+├── web_server.py               # FastAPI web server
+├── screentime                  # Daemon management script
+├── start_server.sh             # Full setup script for web server
+├── start.sh                    # Quick start script for web server
+├── config.env                  # Configuration file
+├── requirements.txt            # Python dependencies
+├── professional_dashboard.html # Main dashboard UI
+├── professional_entries.html   # Entries page UI
+├── com.prithvi.screentime.plist # macOS LaunchAgent configuration
 ├── data/
-│   └── screen_time.db      # SQLite database
-├── logs/                    # Log files
-├── src/                     # Source code (refactored architecture)
-│   └── screen_time/
-│       ├── core/           # Core functionality
-│       ├── services/       # Business logic services
-│       ├── daemon/         # Daemon management
-│       ├── web/            # Web server and UI
-│       └── cli/            # Command line interface
-└── .knowledge/             # Comprehensive documentation
+│   └── screen_time.db         # SQLite database (committed to git)
+├── logs/                       # Log files (gitignored)
+│   ├── daemon.log
+│   ├── daemon.pid
+│   └── web_server.log
+├── README.md                   # This file
+├── DAEMON_README.md           # Daemon-specific documentation
+└── STARTUP_README.md          # Server startup documentation
 ```
 
 ## 🛠️ Installation
@@ -69,8 +71,14 @@ screen-time/
 
 ### Web Dashboard
 ```bash
-# Start the web server
-python -m src.screen_time.web.server
+# Option 1: Full setup (recommended)
+./start_server.sh
+
+# Option 2: Quick start
+./start.sh
+
+# Option 3: Manual start
+python3 web_server.py --host 127.0.0.1 --port 8000
 
 # Open browser to http://localhost:8000
 ```
@@ -108,12 +116,14 @@ python -m src.screen_time.web.server
 ### Monitoring
 
 ```bash
-# Run health check
-./monitor_daemon.sh
+# Check daemon status
+./screentime status
 
-# Add to crontab for automatic monitoring (every 5 minutes)
-crontab -e
-# Add: */5 * * * * /path/to/screen-time/monitor_daemon.sh
+# View daemon logs
+tail -f logs/daemon.log
+
+# View web server logs
+tail -f logs/web_server.log
 ```
 
 ## ⚙️ Configuration
@@ -175,24 +185,24 @@ The project follows a clean, layered architecture:
 - **Facade**: Service layer abstraction
 - **MVC**: Web interface organization
 
-### Running Tests
+### Development Setup
 
 ```bash
-# Run all tests
-python -m pytest tests/
+# Install dependencies
+pip3 install -r requirements.txt
 
-# Run specific test file
-python -m pytest tests/test_daemon.py
+# Start daemon
+./screentime start
+
+# Start web server
+./start_server.sh
 ```
 
 ## 📚 Documentation
 
-Comprehensive documentation is available in the `.knowledge/` directory:
-
-- **Architecture Overview**: System design and patterns
-- **API Reference**: Complete API documentation
-- **Refactoring Summary**: Code organization and improvements
-- **Usage Examples**: Common use cases and workflows
+- **README.md**: This main documentation file
+- **DAEMON_README.md**: Detailed daemon management documentation
+- **STARTUP_README.md**: Web server startup and configuration guide
 
 ## 🚨 Troubleshooting
 

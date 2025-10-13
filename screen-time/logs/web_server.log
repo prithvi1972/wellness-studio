@@ -1789,3 +1789,605 @@ Traceback (most recent call last):
   File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
     raise TemplateNotFound(
 jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 22:05:05,774 - web_server - INFO - API request: get_summary_stats - days: 7
+2025-10-12 22:05:05,775 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 22:05:05,781 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 6, 0)]
+2025-10-12 22:05:05,781 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 6, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 22:05:05,781 - web_server - INFO - Summary stats API response: {'total_entries': 6, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 22:05:05,783 - web_server - INFO - API request: get_daily_stats - days: 7
+2025-10-12 22:05:05,783 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 22:05:05,783 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 6, 0)]
+2025-10-12 22:05:05,783 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 6, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 22:05:05,783 - web_server - INFO - Daily stats API response: 1 entries
+2025-10-12 22:05:05,783 - web_server - INFO - API request: get_hourly_stats - days: 7
+2025-10-12 22:05:05,784 - web_server - INFO - Hourly stats API response: 24 entries
+2025-10-12 22:05:05,784 - web_server - INFO - API request: get_weekly_summary - days: 7
+2025-10-12 22:05:05,820 - web_server - INFO - Weekly summary API response: 7 entries
+2025-10-12 23:21:14,049 - web_server - INFO - API request: get_summary_stats - days: 7
+2025-10-12 23:21:14,050 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:21:14,054 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 7, 0)]
+2025-10-12 23:21:14,054 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 7, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:21:14,054 - web_server - INFO - Summary stats API response: {'total_entries': 7, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:21:14,055 - web_server - INFO - API request: get_daily_stats - days: 7
+2025-10-12 23:21:14,055 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:21:14,056 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 7, 0)]
+2025-10-12 23:21:14,056 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 7, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:21:14,056 - web_server - INFO - Daily stats API response: 1 entries
+2025-10-12 23:21:14,056 - web_server - INFO - API request: get_hourly_stats - days: 7
+2025-10-12 23:21:14,056 - web_server - INFO - Hourly stats API response: 24 entries
+2025-10-12 23:21:14,056 - web_server - INFO - API request: get_weekly_summary - days: 7
+2025-10-12 23:21:14,089 - web_server - INFO - Weekly summary API response: 7 entries
+2025-10-12 23:26:44,119 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:44,120 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:44,123 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:44,123 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:44,124 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:44,124 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:44,125 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:44,125 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:44,125 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:44,125 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:44,136 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:44,137 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:46,949 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:46,949 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:46,950 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:46,950 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:46,950 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:46,950 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:46,951 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:46,951 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:46,951 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:46,952 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:46,956 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:46,956 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:47,388 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:47,388 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:47,388 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:47,388 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:47,388 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:47,388 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:47,389 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:47,389 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:47,389 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:47,389 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:47,391 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:47,391 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:47,892 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:47,892 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:47,893 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:47,893 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:47,893 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:47,893 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:47,894 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:47,894 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:47,894 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:47,894 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:47,905 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:47,905 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:47,995 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:47,996 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:47,996 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:47,996 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:47,996 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:47,996 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:47,997 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:47,997 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:47,997 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:47,998 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,000 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,000 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:48,074 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:48,074 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,075 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,075 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,075 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:48,075 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,075 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,075 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,075 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:48,075 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,078 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,078 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:48,157 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:48,158 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,158 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,158 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,158 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:48,158 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,158 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,159 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,159 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:48,159 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,161 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,161 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:48,241 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:48,241 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,241 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,241 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,242 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:48,242 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,242 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,242 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,242 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:48,242 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,244 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,245 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:48,337 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:48,337 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,338 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,338 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,338 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:48,338 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,338 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,338 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,339 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:48,339 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,343 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,343 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:48,409 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:48,409 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,410 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,410 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,410 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:48,410 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,410 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,410 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,410 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:48,411 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,414 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,414 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-12 23:26:48,496 - web_server - INFO - Dashboard request received - days: 7
+2025-10-12 23:26:48,496 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,498 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,498 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,498 - web_server - INFO - Summary stats retrieved: {'total_entries': 8, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 1}
+2025-10-12 23:26:48,498 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-12 23:26:48,499 - web_server - INFO - Raw stats from tracker: [('2025-10-12', 8, 0)]
+2025-10-12 23:26:48,499 - web_server - INFO - Processed daily stats: [{'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-12 23:26:48,499 - web_server - INFO - Daily stats retrieved: 1 entries
+2025-10-12 23:26:48,499 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-12 23:26:48,502 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-12 23:26:48,502 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:29:18,425 - web_server - INFO - Dashboard request received - days: 7
+2025-10-13 01:29:18,426 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:29:18,428 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 1, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:29:18,428 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 1, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:29:18,428 - web_server - INFO - Summary stats retrieved: {'total_entries': 9, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:29:18,428 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:29:18,429 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 1, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:29:18,429 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 1, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:29:18,429 - web_server - INFO - Daily stats retrieved: 2 entries
+2025-10-13 01:29:18,430 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-13 01:29:18,439 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-13 01:29:18,440 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:30:01,552 - web_server - INFO - API request: get_summary_stats - days: 7
+2025-10-13 01:30:01,552 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:30:01,553 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 1, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:30:01,554 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 1, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:30:01,554 - web_server - INFO - Summary stats API response: {'total_entries': 9, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:31:08,432 - web_server - INFO - Dashboard request received - days: 7
+2025-10-13 01:31:08,432 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:08,434 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:08,434 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:08,434 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:31:08,434 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:08,434 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:08,434 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:08,434 - web_server - INFO - Daily stats retrieved: 2 entries
+2025-10-13 01:31:08,435 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-13 01:31:08,440 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-13 01:31:08,440 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:31:09,155 - web_server - INFO - Dashboard request received - days: 7
+2025-10-13 01:31:09,155 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:09,155 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:09,155 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:09,155 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:31:09,155 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:09,156 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:09,156 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:09,156 - web_server - INFO - Daily stats retrieved: 2 entries
+2025-10-13 01:31:09,157 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-13 01:31:09,166 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-13 01:31:09,166 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:31:09,725 - web_server - INFO - Dashboard request received - days: 7
+2025-10-13 01:31:09,726 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:09,726 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:09,726 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:09,726 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:31:09,726 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:09,726 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:09,727 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:09,727 - web_server - INFO - Daily stats retrieved: 2 entries
+2025-10-13 01:31:09,727 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-13 01:31:09,730 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-13 01:31:09,730 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:31:09,995 - web_server - INFO - Dashboard request received - days: 7
+2025-10-13 01:31:09,996 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:09,996 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:09,996 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:09,996 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:31:09,996 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:09,997 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:09,997 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:09,997 - web_server - INFO - Daily stats retrieved: 2 entries
+2025-10-13 01:31:09,997 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-13 01:31:10,000 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-13 01:31:10,000 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:31:10,250 - web_server - INFO - Dashboard request received - days: 7
+2025-10-13 01:31:10,250 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:10,251 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:10,251 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:10,251 - web_server - INFO - Summary stats retrieved: {'total_entries': 10, 'total_hours': 0, 'avg_daily_hours': 0.0, 'max_daily_hours': 0, 'min_daily_hours': 0, 'days_analyzed': 2}
+2025-10-13 01:31:10,251 - web_server - INFO - WebDataService.get_daily_stats called with days=7
+2025-10-13 01:31:10,251 - web_server - INFO - Raw stats from tracker: [('2025-10-13', 2, 0), ('2025-10-12', 8, 0)]
+2025-10-13 01:31:10,251 - web_server - INFO - Processed daily stats: [{'date': '2025-10-13', 'entries': 2, 'duration_hours': 0, 'duration_seconds': 0}, {'date': '2025-10-12', 'entries': 8, 'duration_hours': 0, 'duration_seconds': 0}]
+2025-10-13 01:31:10,251 - web_server - INFO - Daily stats retrieved: 2 entries
+2025-10-13 01:31:10,252 - web_server - INFO - Hourly stats retrieved: 24 entries
+2025-10-13 01:31:10,255 - web_server - INFO - Weekly summary retrieved: 7 entries
+2025-10-13 01:31:10,255 - web_server - ERROR - Error in dashboard: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+Traceback (most recent call last):
+  File "/Users/prithvi.anand/wellness-studio/screen-time/script/web_server.py", line 217, in dashboard
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'dashboard.html' not found in search path: '/Users/prithvi.anand/wellness-studio/screen-time/script/templates'
+2025-10-13 01:32:56,805 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:33:03,425 - web_server - ERROR - Dashboard error: 'summary_stats' is undefined
+2025-10-13 01:33:15,468 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:33:20,551 - web_server - ERROR - Dashboard error: 'dict object' has no attribute 'duration_hours'
+2025-10-13 01:34:02,391 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:34:07,047 - web_server - ERROR - Dashboard error: Object of type Undefined is not JSON serializable
+2025-10-13 01:34:43,637 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:38:52,646 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:51:36,983 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:53:30,933 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 01:58:39,573 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 02:01:26,309 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 02:03:58,713 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 02:06:18,437 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 02:09:20,152 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 02:11:35,454 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 02:16:25,276 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 11:23:09,816 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 14:05:05,108 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 14:21:28,217 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 14:21:51,889 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 17:45:53,018 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 17:49:20,416 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 17:50:07,797 - __main__ - INFO - Starting web server on 127.0.0.1:8000
+2025-10-13 17:50:50,669 - __main__ - INFO - Starting web server on 127.0.0.1:8000

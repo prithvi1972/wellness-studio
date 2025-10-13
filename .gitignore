@@ -48,7 +48,6 @@ Thumbs.db
 
 # Screen Time Tracker specific
 screen-time/logs/
-screen-time/data/*.db
 screen-time/data/*.db-journal
 screen-time/data/*.db-wal
 screen-time/data/*.db-shm
