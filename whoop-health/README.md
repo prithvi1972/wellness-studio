@@ -15,17 +15,24 @@ A module for tracking and analyzing Whoop health metrics within the Wellness Stu
 
 1. **Export Data**: Download your data from the Whoop app (Physiological Cycles, Sleeps, Workouts).
 2. **Place Data**: Drop the CSV files into the `whoop-health/exports/` directory.
-3. **Initialize DB**: (Currently empty - discussion in progress)
+3. **Initialize DB**: Run the script to create the local SQLite database.
    ```bash
    python scripts/init_db.py
    ```
-4. **Parse Data**: (Currently empty - discussion in progress)
+4. **Parse Data**: Run the parser to ingest the CSV files from `exports/`.
    ```bash
    python scripts/parser.py
    ```
 
 ## 📊 Metrics Tracked
 
-- **Recovery**: Score, RHR, HRV, Skin Temp, SpO2.
-- **Sleep**: Performance, Total Sleep, Sleep Cycles, Respiratory Rate.
-- **Strain**: Activity Strain, Duration, Heart Rate Zones, Calories.
+- **Physiological Cycles**: Recovery Score, HRV, Resting HR, Skin Temp, SpO2, and **Total Day Strain**.
+- **Energy Burned**: Daily total calories burned + activity-specific burn.
+- **Sleep**: Performance, Respiratory Rate, and full cycle breakdown (Deep, REM, Light).
+- **Workouts**: Activity name, duration, strain, and heart rate metrics.
+
+## 🔮 Holistic Dashboard Ready
+
+The database is built for future expansion with dedicated tables for:
+- `nutrition_logs`: To track calorie and macro intake.
+- `weight_logs`: To monitor weight trends alongside recovery/strain.
