@@ -6,46 +6,28 @@ A collection of wellness and productivity tools designed to help you track, anal
 
 ```
 wellness-studio/
-├── screen-time/                    # Screen time tracking system
-│   ├── script/
-│   │   ├── screen_time_tracker.py    # Main tracking script
-│   │   └── visualize_screen_time.py  # Data visualization script
-│   ├── data/
-│   │   └── screen_time.db            # SQLite database
-│   ├── requirements.txt              # Python dependencies
-│   └── README.md                     # Screen time tracker documentation
-├── .gitignore                      # Git ignore rules
-└── README.md                       # This file
+├── screen-time/        # Screen time tracking & visualization
+└── whoop-health/       # Whoop health data integration
 ```
 
 ## 🛠️ Available Tools
 
-### 📱 Screen Time Tracker
-A comprehensive screen time tracking system that:
-- Logs screen activity timestamps to SQLite database
-- Provides configurable logging intervals
-- Generates detailed statistics and reports
-- Creates beautiful visualizations and charts
-- Supports database sharding for scalability
+### 📱 [Screen Time Tracker](file:///Users/prithvianand/Documents/GitHub/wellness-studio/screen-time/README.md)
+Comprehensive system for logging and visualizing macOS screen activity.
 
-**Quick Start:**
-```bash
-cd screen-time
-pip install -r requirements.txt
-python script/screen_time_tracker.py --stats
-```
+### 👟 [Whoop Health Integration](file:///Users/prithvianand/Documents/GitHub/wellness-studio/whoop-health/README.md)
+Modular tool for analyzing exported Whoop health metrics.
 
 ## 🚀 Getting Started
 
-1. **Clone the repository:**
+1. **Clone the repository**:
    ```bash
    git clone git@github.com-personal:prithvi1972/wellness-studio.git
    cd wellness-studio
    ```
 
-2. **Choose a tool:**
-   - Navigate to the specific tool directory (e.g., `screen-time/`)
-   - Follow the tool-specific README for detailed instructions
+2. **Explore a tool**:
+   Navigate to a tool's directory and follow its local `README.md` for specific instructions.
 
 ## 🔮 Future Tools
 
@@ -54,7 +36,6 @@ This wellness studio is designed to grow with additional wellness and productivi
 - **Habit Tracker** - Track daily habits and routines
 - **Mood Logger** - Log and analyze mood patterns
 - **Productivity Metrics** - Measure and optimize work efficiency
-- **Health Dashboard** - Integrate various health metrics
 - **Meditation Timer** - Guided meditation and mindfulness tools
 
 ## 📝 Contributing
